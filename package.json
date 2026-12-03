@@ -1,0 +1,8 @@
+{
+  "name": "jasonlotito.com",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-reporter=dot test/*.test.mjs"
+  }
+}
