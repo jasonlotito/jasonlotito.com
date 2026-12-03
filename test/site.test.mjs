@@ -38,3 +38,19 @@ test('external links use https', () => {
   assert.ok(links.length > 0);
   for (const link of links) assert.ok(link.startsWith('https://'), link);
 });
+
+test('personal projects appear before experience and impact', () => {
+  const projects = html.indexOf('id="projects-heading"');
+  assert.ok(projects > 0);
+  assert.ok(projects < html.indexOf('id="impact-heading"'));
+  assert.ok(projects < html.indexOf('id="experience-heading"'));
+});
+
+test('every project card has a sized icon and an https link', () => {
+  const cards = [...html.matchAll(/<li class="project"[\s\S]*?<\/li>/g)].map((m) => m[0]);
+  assert.equal(cards.length, 4);
+  for (const card of cards) {
+    assert.match(card, /<img [^>]*src="assets\/projects\/[a-z]+\.webp"[^>]*width="64"[^>]*height="64"/);
+    assert.match(card, /<a [^>]*href="https:\/\/[^"]+"/);
+  }
+});
