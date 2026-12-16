@@ -54,3 +54,13 @@ test('every project card has a sized icon and an https link', () => {
     assert.match(card, /<a [^>]*href="https:\/\/[^"]+"/);
   }
 });
+
+test('copy uses no em or en dashes', () => {
+  assert.doesNotMatch(html, /[–—]/);
+});
+
+test('JSON-LD is valid JSON', () => {
+  const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(block);
+  assert.equal(JSON.parse(block[1]).name, 'Jason Lotito');
+});

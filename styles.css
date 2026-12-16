@@ -410,3 +410,8 @@ p {
   box-shadow: none;
   scale: 1.12;
 }
+
+.lede + p {
+  margin-top: 1rem;
+  text-wrap: pretty;
+}
