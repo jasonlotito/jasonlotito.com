@@ -415,3 +415,7 @@ p {
   margin-top: 1rem;
   text-wrap: pretty;
 }
+
+.job-summary {
+  margin-bottom: 0.5rem;
+}
